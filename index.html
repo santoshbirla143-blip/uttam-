@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UTTAM_OS // QUANTUM_X</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root { --j-blue: #00d4ff; --bg: #000508; --border: #004e5e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+        body { background: var(--bg); color: var(--j-blue); font-family: 'Orbitron', sans-serif; overflow: hidden; height: 100vh; }
+
+        /* --- QUANTUM TIME TRAVEL EFFECT --- */
+        #quantum-warp {
+            position: fixed; inset: 0; background: black; z-index: 2000;
+            display: none; justify-content: center; align-items: center;
+        }
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: moveStar 1s linear infinite; }
+        @keyframes moveStar { from { transform: translateZ(0) scale(1); } to { transform: translateZ(1000px) scale(2); opacity: 1; } }
+
+        /* --- FULL SCREEN X-CORE --- */
+        #page-X { 
+            position: fixed; inset: 0; background: radial-gradient(circle, #001a1a 0%, #000 100%); 
+            z-index: 500; display: none; grid-template-columns: 1fr 2fr 1fr; padding: 20px; gap: 20px;
+        }
+        
+        /* Rotating HUDs */
+        .hud-circle { border: 2px dashed var(--j-blue); border-radius: 50%; position: absolute; animation: spin var(--s) linear infinite; opacity: 0.3; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* --- DASHBOARD UI --- */
+        #app { display: grid; grid-template-columns: 80px 320px 1fr; height: 100vh; position: relative; z-index: 10; }
+        .sidebar { background: rgba(0, 15, 25, 0.95); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 20px 0; }
+        .icon { width: 50px; height: 50px; margin-bottom: 25px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .icon.active { color: var(--j-blue); border-color: var(--j-blue); box-shadow: 0 0 20px var(--j-blue); }
+
+        .info-panel { background: rgba(0, 5, 10, 0.98); border-right: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; }
+        .arc-reactor { width: 140px; height: 140px; border-radius: 50%; border: 4px double var(--j-blue); margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px var(--j-blue); }
+        .profile-img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; }
+
+        .terminal { background: rgba(0,0,0,0.8); border: 1px solid var(--border); padding: 10px; height: 250px; overflow-y: auto; font-family: 'Space Mono'; font-size: 10px; color: #0f0; }
+
+        .main-content { padding: 30px; position: relative; }
+        .glass-card { background: rgba(0, 212, 255, 0.03); border: 1px solid var(--border); padding: 20px; margin-bottom: 20px; position: relative; }
+        .glass-card::after { content: "DATA_NODE"; position: absolute; top: -10px; right: 10px; font-size: 9px; background: var(--bg); padding: 0 5px; }
+
+        .voice-btn { width: 100%; padding: 15px; background: transparent; border: 2px solid var(--j-blue); color: var(--j-blue); font-family: 'Orbitron'; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .voice-btn:hover { background: var(--j-blue); color: black; box-shadow: 0 0 30px var(--j-blue); }
+
+        #auth { position: fixed; inset: 0; background: #000; z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="auth">
+        <h1 style="letter-spacing:15px; text-shadow: 0 0 20px var(--j-blue);">UTTAM_OS</h1>
+        <p style="margin-top:10px; font-size:12px;">SYSTEM ARRIVED: FEB 23 // ADMIN: UTTAM</p>
+        <input type="password" id="pass" placeholder="ENTER ACCESS CODE" style="background:transparent; border:1px solid var(--border); color:white; padding:15px; margin:30px; text-align:center; width:300px; font-family:'Orbitron';">
+        <button onclick="boot()" class="voice-btn" style="width:200px;">INITIALIZE</button>
+    </div>
+
+    <div id="quantum-warp">
+        <h1 style="z-index:100; font-size: 3rem; letter-spacing: 20px;">WARP SPEED</h1>
+    </div>
+
+    <div id="page-X">
+        <div class="glass-card" style="font-size: 10px;">
+            <h3 style="color:white;">SYSTEM_SCAN</h3>
+            <div id="x-logs"></div>
+        </div>
+        <div style="display:flex; justify-content:center; align-items:center; position:relative;">
+            <div class="hud-circle" style="width:300px; height:300px; --s:5s;"></div>
+            <div class="hud-circle" style="width:400px; height:400px; --s:10s; border-style:dotted;"></div>
+            <div class="hud-circle" style="width:500px; height:500px; --s:15s; border-dash:5px;"></div>
+            <div style="text-align:center; z-index:1000;">
+                <h1 style="font-size:3.5rem; color:white;">QUANTUM</h1>
+                <p>i7-6700 // POWER_LEVEL: MAX</p>
+                <button onclick="tab('H', document.querySelector('.icon'))" class="voice-btn" style="width:150px; margin-top:20px;">EXIT X</button>
+            </div>
+        </div>
+        <div class="glass-card" style="font-size: 10px;">
+            <h3 style="color:white;">USER_INTEL</h3>
+            <p>NAME: UTTAM BIRLA</p>
+            <p>PARENT: SANTOSH BIRLA</p>
+            <p>ADDR: BARWAHA, ST SCHOOL</p>
+            <p>M_BOARD: PANASONIC</p>
+            <p>FPS: 60_FPS_LOCKED</p>
+        </div>
+    </div>
+
+    <div id="app">
+        <nav class="sidebar">
+            <div class="icon active" onclick="tab('H', this)">H</div>
+            <div class="icon" onclick="tab('G', this)">G</div>
+            <div class="icon" onclick="tab('S', this)">S</div>
+            <div class="icon" style="color:#ff0055; border-color:#ff0055;" onclick="tab('X', this)">X</div>
+        </nav>
+
+        <aside class="info-panel">
+            <div class="arc-reactor"><img src="https://i.ibb.co/L5wH6G3/Image-1-uttam-profile.jpg" class="profile-img"></div>
+            <h3 style="text-align:center;">UTTAM_OS_v9</h3>
+            <button class="voice-btn" onclick="listen()">VOICE_CMD</button>
+            <div class="terminal" id="main-logs">
+                [SYS] i7 Gen 6 Detected...<br>
+                [SYS] Panasonic Board Ready...<br>
+                [SYS] Location: Barwaha Hub...<br>
+                [SYS] Ready for Sir.
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="page-H">
+                <h1>DASHBOARD</h1>
+                <div class="glass-card">
+                    <h3>JARVIS_REPLY</h3>
+                    <p id="reply">Online and listening, Sir. All systems green.</p>
+                </div>
+                <div class="glass-card">
+                    <p>PC ARRIVAL: FEB 23, 2026</p>
+                    <p>PROJECT START: MARCH 10, 2026</p>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <div class="glass-card" style="flex:1;">CPU: i7 6th Gen</div>
+                    <div class="glass-card" style="flex:1;">RAM: 8GB</div>
+                    <div class="glass-card" style="flex:1;">BOARD: PANASONIC</div>
+                </div>
+            </div>
+
+            <div id="page-G" class="hidden">
+                <h1>HARDWARE_LAB</h1>
+                <div class="glass-card">
+                    <h3>INTERNAL_SPECS</h3>
+                    <p>Core i7-6700 @ 3.40GHz</p>
+                    <p>8GB High-Speed DDR4 RAM</p>
+                    <p>Panasonic Universal Motherboard</p>
+                </div>
+            </div>
+
+            <div id="page-S" class="hidden">
+                <h1>ADMIN_SETTINGS</h1>
+                <div class="glass-card">
+                    <p>Admin: Uttam Birla Birla</p>
+                    <p>Father: Santosh Birla Birla</p>
+                    <p>Location: Near ST School, Barwaha, MP</p>
+                    <p>FPS Meter: Win+G Key Configured</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function boot() {
+            if(document.getElementById('pass').value === 'uttam786') {
+                document.getElementById('auth').style.display = 'none';
+                speak("Welcome back, Sir. Jarvis and Beast Mode are now fully synchronized.");
+            } else { alert("ACCESS DENIED"); }
+        }
+
+        function speak(t) {
+            const u = new SpeechSynthesisUtterance(t);
+            u.pitch = 0.8; u.rate = 1; window.speechSynthesis.speak(u);
+        }
+
+        function tab(p, b) {
+            document.querySelectorAll('main > div').forEach(d => d.classList.add('hidden'));
+            document.getElementById('page-X').style.display = 'none';
+
+            if(p === 'X') {
+                const warp = document.getElementById('quantum-warp');
+                warp.style.display = 'flex';
+                speak("Engaging Time Travel Protocol. Entering Quantum Core.");
+                setTimeout(() => {
+                    warp.style.display = 'none';
+                    document.getElementById('page-X').style.display = 'grid';
+                    startXStream();
+                }, 2000);
+            } else {
+                document.getElementById('page-' + p).classList.remove('hidden');
+            }
+            document.querySelectorAll('.icon').forEach(i => i.classList.remove('active'));
+            b.classList.add('active');
+        }
+
+        function startXStream() {
+            const xl = document.getElementById('x-logs');
+            setInterval(() => {
+                xl.innerHTML = "> SCANNING_DATA: " + Math.random().toString(16).substring(2,12) + "<br>" + xl.innerHTML.substring(0, 400);
+            }, 50);
+        }
+
+        function listen() {
+            const rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            rec.onstart = () => { speak("I am listening, Sir."); };
+            rec.onresult = (e) => {
+                const cmd = e.results[0][0].transcript.toLowerCase();
+                process(cmd);
+            };
+            rec.start();
+        }
+
+        function process(cmd) {
+            const r = document.getElementById('reply');
+            if(cmd.includes('core x') || cmd.includes('travel')) {
+                tab('X', document.querySelectorAll('.icon')[3]);
+            } else if(cmd.includes('hello')) {
+                const s = "Hello Sir. I am Jarvis. Ready for the March 10 mission.";
+                r.innerText = s; speak(s);
+            } else {
+                const s = "Processing " + cmd + " on your i7 processor, Sir.";
+                r.innerText = s; speak(s);
+            }
+        }
+    </script>
+</body>
+</html>
